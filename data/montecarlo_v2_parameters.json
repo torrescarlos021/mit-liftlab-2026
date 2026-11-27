@@ -1,0 +1,58 @@
+{
+  "_metadata": {
+    "description": "Parameters for the revised (v2) Act 4 Monte-Carlo scenario analysis",
+    "version": "2.1",
+    "notes": [
+      "Population is modelled on the age-standardised BMI z-score scale, so WHO cut-offs (z > +1 overweight, z > +2 obesity) do not drift as the cohort ages.",
+      "Meta-analytic effects are TOTAL effects measured at follow-up (~1 year of intervention), not annual increments; v2 applies them once unless a scenario says otherwise.",
+      "sigma = (UB - LB) / 3.92 from published 95% CIs.",
+      "Every value marked 'assumption' is a modelling choice, not an estimate; it is varied in the one-way sensitivity analysis."
+    ]
+  },
+  "baseline_population": {
+    "target_overweight_plus_obesity": 0.411,
+    "target_obesity": 0.172,
+    "source": "ENSANUT Continua 2020-2022, adolescents 12-19 (Shamah-Levy et al. 2023, Salud Publica Mex 65(supl 1):S218-S224)",
+    "sd_bmi_kg_m2": 4.1,
+    "sd_bmi_note": "Observed SD of BMI in the target population; used only to convert kg/m2 effects to z units (kg_per_z = sd_bmi / sigma_z). Source to be confirmed.",
+    "secular_trend_z_per_year_mean": 0.01,
+    "secular_trend_z_per_year_sd": 0.005,
+    "secular_trend_note": "assumption; applied identically to every scenario"
+  },
+  "effects_kg_m2": {
+    "physical_activity_plus_nutrition": {
+      "mean": -0.17, "ci_lower": -0.29, "ci_upper": -0.06,
+      "source": "Cochrane review of school-based diet + physical activity interventions (verify exact citation, age group and outcome)"
+    },
+    "long_term_null": {
+      "mean": 0.00, "ci_lower": -0.05, "ci_upper": 0.04,
+      "source": "Long-term follow-up of school-based interventions (verify citation; currently listed as Hodder et al. 2021)"
+    }
+  },
+  "program": {
+    "duration_years": 3,
+    "horizon_years": 5,
+    "cost_mxn_per_student_per_year": 47
+  },
+  "scenarios": {
+    "no_intervention": {"effect": null},
+    "null_long_term": {"effect": "long_term_null", "adherence": 0.8, "accrual": "once", "retention_after_program": 1.0},
+    "conservative":   {"effect": "physical_activity_plus_nutrition", "adherence": 0.6, "accrual": "once", "retention_after_program": 0.0},
+    "central":        {"effect": "physical_activity_plus_nutrition", "adherence": 0.8, "accrual": "once", "retention_after_program": 0.5},
+    "optimistic":     {"effect": "physical_activity_plus_nutrition", "adherence": 1.0, "accrual": "per_program_year", "retention_after_program": 1.0}
+  },
+  "sensitivity_one_way": {
+    "_description": "Each parameter is moved alone between low and high while the central scenario holds the rest",
+    "adherence": [0.5, 1.0],
+    "retention_after_program": [0.0, 1.0],
+    "duration_years": [1, 3],
+    "effect_quantile": [0.975, 0.025],
+    "sd_bmi_kg_m2": [3.5, 4.7],
+    "accrual": ["once", "per_program_year"]
+  },
+  "simulation_settings": {
+    "n_runs_per_scenario": 5000,
+    "random_seed": 42,
+    "report_years": [1, 3, 5]
+  }
+}

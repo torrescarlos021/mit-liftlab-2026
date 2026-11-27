@@ -1,14 +1,14 @@
 """
 ACT 3 — Our Own Survey (Triangulation)
 ======================================
-MIT LiftLab 2026 · ¿Qué factores impiden la compra de productos saludables
-en las nanostores de México?
+MIT LiftLab 2026 · What prevents the purchase of healthy products
+in Mexican nanostores?
 
 THE STORY
 ---------
 Act 2 told us, from the national MIT dataset, that the barrier is structural:
 people know, want, and would — but price perception and availability gate them.
-But a single dataset is one lens. So we ran our OWN survey (104 respondents in
+But a single dataset is one lens. So we ran our OWN survey (98 responses in
 San Luis Potosí) to see if an independent sample tells the same story.
 
 It does. Our data converges on the same root cause: time scarcity and cost,

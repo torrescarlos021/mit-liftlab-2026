@@ -1,8 +1,8 @@
 """
 ACT 1 — The Regression That Didn't Work
 =======================================
-MIT LiftLab 2026 · ¿Qué factores impiden la compra de productos saludables
-en las nanostores de México?
+MIT LiftLab 2026 · What prevents the purchase of healthy products
+in Mexican nanostores?
 
 THE STORY
 ---------

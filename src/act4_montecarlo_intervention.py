@@ -1,8 +1,8 @@
 """
-ACT 4 — The Intervention & Monte-Carlo Projection
-=================================================
-MIT LiftLab 2026 · ¿Qué factores impiden la compra de productos saludables
-en las nanostores de México?
+ACT 4 (v1, superseded by act4_montecarlo_v2.py) — Monte-Carlo Projection
+==================================================================
+MIT LiftLab 2026 · What prevents the purchase of healthy products
+in Mexican nanostores?
 
 THE STORY
 ---------

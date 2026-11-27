@@ -1,123 +1,103 @@
-# Metodología
+# Methodology
 
-Documento técnico de los cuatro actos del proyecto. Referencia canónica para la presentación y el reporte.
+The project has four analyses, each in its own script. Each one tests an assumption the
+previous one relied on.
 
----
+1. **Linear regression** — do shopper characteristics predict spending?
+2. **Descriptive and machine-learning analysis** — what is bought, how large is the
+   intention–action gap, and can healthy purchasing be predicted from individual traits?
+3. **Own survey** — does an independent local sample point to the same barriers?
+4. **Monte Carlo scenario analysis** — what could a school program achieve under
+   literature-based assumptions?
 
-## Marco general
+## 1. Linear regression (`act1_linear_regression.py`)
 
-La pregunta del MIT LiftLab es: *¿qué factores impiden la compra de productos saludables en las nanostores de México?* Nuestro abordaje es secuencial y honesto: cada acto pone a prueba el supuesto sobre el que descansa el anterior.
+- **Data:** `shopper_clean_v2.csv` (n = 1,135).
+- **Outcome:** `total_spent_numeric` (spend per visit, MXN).
+- **Predictors:** `age_group`, `sex`, `purchase_frequency` (one-hot) and `household_size`,
+  `monthly_food_budget`, `purchase_freq_monthly` (numeric).
+- **Model:** linear regression with 5-fold cross-validation; a `statsmodels` OLS summary is
+  also written.
+- **Result:** mean CV R² = 0.032. Demographics and budget explain almost none of the
+  variation in spending.
 
-```
-Acto 1 (regresión)  →  "no es lineal-individual"
-        ↓
-Acto 2 (ML + sistema)  →  "es estructural: precio, disponibilidad, brecha intención-acción"
-        ↓
-Acto 3 (encuesta propia)  →  "se confirma en muestra independiente; piden educación"
-        ↓
-Acto 4 (intervención + Monte Carlo)  →  "educar a los compradores del futuro"
-```
+## 2. Descriptive and machine-learning analysis (`act2_ml_insights.py`)
 
----
+- **Data:** shopper, shopkeeper and last-mile files.
+- **Product classification** (structured `products_purchased` field; the free-text field
+  `healthy_products_bought` was too noisy to use):
+  - unhealthy: sugary drinks, salty snacks, bakery items, cigarettes;
+  - healthy: fruit and vegetables, bottled water;
+  - neutral: bread/tortillas, dairy.
+- **Intention–action gap:** agreement with `daily_unhealthy_affects_health`,
+  `would_choose_healthier`, `recommend_more_healthy` and `healthy_price_perception`,
+  compared with whether a healthy product was bought on the surveyed visit. All measures
+  come from the same 1,135 respondents, but intent is general while purchase refers to a
+  single visit.
+- **Classifier:** random forest (400 trees, balanced class weights) predicting a healthy
+  purchase; ROC-AUC from 5-fold CV; permutation importance on a stratified hold-out set.
+- **Supply side:** share of last-mile deliveries that offered healthy products
+  (`offered_healthy`) and share of shopkeepers who stock them (`offers_healthy`).
 
-## Acto 1 — Regresión lineal
+## 3. Own survey (`act3_own_survey.py`)
 
-**Objetivo.** Establecer un punto de partida cuantitativo: ¿puede un modelo lineal predecir el gasto del comprador a partir de variables observables?
+- **Data:** `own_survey_104.csv` (98 rows; San Luis Potosí; Dec 2025 – Jan 2026;
+  `;`-delimited).
+- **Analysis:** text normalisation, frequency counts (including multi-response items),
+  parental status by level of concern, and most-requested solutions.
+- **Sample:** non-probability and regional. About 63% of respondents are aged 18–30, 37%
+  are students and 29% are parents. The survey is used for triangulation and hypothesis
+  generation, not for population estimates.
 
-**Datos.** `shopper_clean_v2.csv` (n = 1,135).
+## 4. Monte Carlo scenario analysis (`act4_montecarlo_v2.py`)
 
-**Variable objetivo.** `total_spent_numeric` (gasto por visita, MXN).
+The simulation projects adolescent obesity prevalence over five years under a three-year
+school program. It propagates parameter uncertainty; it is a scenario analysis, not a
+forecast.
 
-**Predictores.** `age_group`, `sex`, `purchase_frequency` (categóricas, one-hot) + `household_size`, `monthly_food_budget`, `purchase_freq_monthly` (numéricas).
+- **Population.** Age-standardised BMI z-score, z ~ N(μ, σ), calibrated so that 41.1% have
+  z > +1 and 17.2% have z > +2 (ENSANUT 2020–2022, ages 12–19), giving μ = 0.688,
+  σ = 1.386. Working on the z scale keeps the WHO cut-offs fixed as the cohort ages.
+  Prevalence is computed analytically, so there is no finite-cohort noise.
+- **Secular trend.** τ ~ N(0.01, 0.005) z units per year (assumption), applied to all
+  scenarios.
+- **Effect.** School-based physical activity + nutrition, E ~ N(−0.17, 0.059) kg/m²
+  (SD = (UB − LB)/3.92 from the published 95% CI), converted to z units by dividing by
+  2.96 kg/m² (population BMI SD 4.1 / σ). Meta-analytic estimates are treated as total
+  effects, not annual increments.
+- **Scenarios** (all share the same effect distribution):
 
-**Modelo.** OLS / regresión lineal con validación cruzada de 5 folds.
+  | Scenario | Adherence | Accrual during program | Retention per year after program |
+  |---|---|---|---|
+  | No intervention | — | — | — |
+  | Long-term null (effect N(0, 0.023)) | 0.8 | once | 1.0 |
+  | Conservative | 0.6 | once | 0 |
+  | Central | 0.8 | once | 0.5 |
+  | Optimistic | 1.0 | every program year | 1.0 |
 
-**Resultado.** R² promedio ≈ 0.032. El modelo no explica el comportamiento.
+- **Uncertainty.** 5,000 runs per scenario with common random numbers (one effect quantile
+  and one trend path per run, shared across scenarios). Reported: mean prevalence, median
+  difference from no intervention, and 2.5th–97.5th percentiles (95% UI).
+- **Sensitivity.** One-way analysis of adherence, post-program retention, program
+  duration, effect quantile, accrual rule and BMI SD.
+- **Cost.** MXN 47 per student per year over three years, divided by the median reduction.
 
-**Diagnósticos.** Se reporta R² por fold, R² de test, mapa de correlaciones y gráfica predicho-vs-real. Se incluye el resumen OLS de `statsmodels` con coeficientes y p-valores.
+### Changes from v1 (`act4_montecarlo_intervention.py`)
 
-**Interpretación honesta.** Un R² cercano a cero no es un error: es evidencia de que el fenómeno no es lineal-individual. Esto motiva el cambio de enfoque del Acto 2.
+v1 added the effect every simulated year, counting a roughly one-year total effect five
+times, and used fixed age-12 BMI cut-offs while BMI grew with age, which raised
+no-intervention obesity from about 15% to 31.9% by year 5. v2 corrects both and adds
+uncertainty intervals. See `montecarlo_v2_paper_text.md` for a full comparison.
 
----
+## Reproducibility
 
-## Acto 2 — Machine Learning e insights
+- Each script is independent, reads from `data/` and writes to `results/`.
+- Seeds are fixed (`random_seed = 42` in the parameter files).
+- Dependencies are listed in `requirements.txt`.
 
-**Objetivo.** Caracterizar el sistema en lugar de predecir al individuo.
+## Ethics
 
-**Datos.** `shopper`, `shopkeeper`, `lastmile`.
-
-**Taxonomía de productos.** Categorías estructuradas del instrumento:
-- No saludables: Sugary drinks, Salty snacks, Bakery items, Cigarettes.
-- Saludables: Fruits and vegetables, Bottled Water.
-- Neutrales: Bread/Tortillas, Dairy.
-
-Se usa la columna estructurada `products_purchased` (no el texto libre `healthy_products_bought`, que está demasiado ruidoso para ser confiable).
-
-**Insight 1 — Mezcla de productos.** Frecuencia de cada categoría comprada; % que compra no saludable / saludable / solo no saludable.
-
-**Insight 2 — Brecha intención-acción.** Tabulación de cuatro actitudes (`daily_unhealthy_affects_health`, `would_choose_healthier`, `recommend_more_healthy`, `healthy_price_perception`) contra la compra real.
-
-**Insight 3 — Clasificación.** Random Forest (400 árboles, `class_weight='balanced'`) para predecir compra saludable, evaluado con ROC-AUC en validación cruzada de 5 folds. Importancia de variables por permutación sobre un holdout estratificado.
-
-**Insight 4 — Cadena de suministro.** Proporción de entregas de última milla (`offered_healthy`) y de tenderos (`offers_healthy`) que ofrecen / surten productos saludables.
-
-**Hallazgo central.** La barrera es estructural y conductual, no informativa. Ni la regresión (Acto 1) ni el RF (AUC ≈ 0.55) predicen la compra por rasgos individuales.
-
----
-
-## Acto 3 — Encuesta propia
-
-**Objetivo.** Triangular el hallazgo del Acto 2 con una muestra independiente.
-
-**Datos.** `own_survey_104.csv` (n = 104; San Luis Potosí; dic 2025 – ene 2026; delimitador `;`).
-
-**Análisis.** Limpieza y normalización de texto; conteo de frecuencias (incluyendo multi-respuesta separada por `;`/`,`); cruces clave (estatus parental × preocupación); identificación de soluciones más solicitadas.
-
-**Limitaciones.** Muestra no probabilística, regional, autoreportada. Es un instrumento de *triangulación* y *generación de hipótesis*, no representativo a nivel nacional. Se declara explícitamente.
-
-**Convergencia.** Causa estructural (tiempo/costo), alta disposición al cambio, y demanda explícita de educación nutricional — coherente con el Acto 2.
-
----
-
-## Acto 4 — Intervención y Monte Carlo
-
-**Objetivo.** Proyectar el impacto de la intervención educativa sobre el IMC de una cohorte de adolescentes a 1, 3 y 5 años.
-
-**Por qué Monte Carlo y no "deep ML".** No tenemos datos longitudinales de intervención en México. La simulación Monte Carlo con parámetros de meta-análisis publicados es la opción honesta: cada input tiene cita, cada output reporta incertidumbre.
-
-**Arquitectura.**
-1. Cohorte de 1,000 estudiantes con IMC inicial ~ Normal(μ, σ) de ENSANUT.
-2. Para cada una de 5,000 corridas por escenario: se muestrea un tamaño de efecto de Normal(μ, σ), con σ derivada del IC95% (σ = (LS − LI)/3.92).
-3. Se proyecta el IMC año a año = IMC + crecimiento_anual + efecto·adherencia·dosis.
-4. Se calcula prevalencia de sobrepeso/obesidad a los años 1, 3, 5.
-
-**Tamaños de efecto.**
-
-| Componente | μ (kg/m²) | IC 95% | Fuente |
-|---|---|---|---|
-| Educación nutricional | −0.33 | (−0.55, −0.11) | Silveira 2013 |
-| Actividad física sola | −0.13 | (−0.22, −0.04) | Cochrane |
-| AF + nutrición combinada | −0.17 | (−0.29, −0.06) | Cochrane |
-| Salud en adolescentes (BMI-z) | −0.06 | (−0.10, −0.03) | Brown 2020 |
-| Resultado nulo a largo plazo | 0.00 | (−0.05, 0.04) | Hodder 2021 |
-
-**Escenarios.** baseline, central, optimista (cota baja del IC = mayor reducción), conservador (cota alta = menor reducción), robustez nula.
-
-**Análisis de sensibilidad.** Barrido sobre adherencia (50–100 %) y dosis (0.5–3 h/semana) en el escenario central.
-
-**Disclaimer.** Es una *proyección*, no una *predicción*. Cualquier despliegue requiere validación piloto.
-
----
-
-## Reproducibilidad
-
-- Código abierto bajo licencia MIT.
-- Semilla fija (`seed = 42`) en el Monte Carlo.
-- Cada acto es un script independiente que escribe a `results/`.
-- Dependencias fijadas en `requirements.txt`.
-
-## Consideraciones éticas
-
-- Los datos del MIT y la encuesta propia están anonimizados.
-- No se entrevistó a menores; la intervención es *propuesta* y requeriría revisión ética antes de cualquier piloto.
-- Los datasets se usan conforme a los términos del MIT LiftLab.
+- MIT LiftLab data and the team survey are anonymised.
+- Five respondents to the team survey reported being under 18; the consent procedure
+  used for them should be documented.
+- The school program is a proposal; any pilot requires ethical review.
