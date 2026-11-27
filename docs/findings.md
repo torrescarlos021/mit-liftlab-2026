@@ -41,19 +41,21 @@ cigarettes 89.
 
 | Scenario | Difference in obesity vs. no intervention, year 3 | Year 5 |
 |---|---|---|
-| Long-term null | 0.00 pp (−0.23 to +0.23) | 0.00 pp |
-| Conservative | −0.64 pp (−1.07 to −0.21) | 0.00 pp |
-| Central | −0.85 pp (−1.42 to −0.28) | −0.22 pp (−0.37 to −0.07) |
-| Optimistic | −3.06 pp (−4.92 to −1.04) | −3.10 pp (−5.01 to −1.05) |
+| Null | +0.19 pp (−0.94 to +1.34) | +0.19 pp (−0.95 to +1.36) |
+| Conservative | −0.56 pp (−1.16 to +0.05) | 0.00 pp |
+| Central | −0.74 pp (−1.54 to +0.07) | −0.12 pp (−0.26 to +0.01) |
+| Optimistic | −2.68 pp (−5.32 to +0.27) | −2.73 pp (−5.41 to +0.27) |
 
-Medians with 95% uncertainty intervals; baseline obesity 17.2%. The result depends most on
-whether the effect persists after the program ends.
+Medians with 95% uncertainty intervals; baseline obesity 17.2%. Effects come from the
+Cochrane review of adolescent obesity prevention (Spiga et al. 2024), where combined diet
+and activity interventions had small, low-certainty effects; every interval includes zero.
+The result depends most on whether the effect persists after the program ends.
 
 ## Limitations
 
 - Shopper data describe adults; the program targets adolescents.
 - The team survey is regional, non-probability and skewed toward young adults and students.
 - Intent is measured as a general disposition, purchase as a single visit.
-- The simulation relies on literature effect sizes whose sources still need verification
-  (see `montecarlo_v2_paper_text.md`), and on assumptions about adherence and persistence.
+- The simulation relies on low-certainty meta-analytic effects and on assumptions about
+  adherence and persistence (see `montecarlo_v2_paper_text.md`).
 - Free-text fields in the MIT data are noisy; structured variables were used instead.

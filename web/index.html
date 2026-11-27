@@ -193,13 +193,13 @@
           <thead><tr><th>Escenario</th><th>Año 3</th><th>vs sin intervención (IC 95%)</th></tr></thead>
           <tbody>
             <tr><td>Sin intervención</td><td>17.8%</td><td class="delta-r">—</td></tr>
-            <tr><td>Conservador</td><td>17.1%</td><td class="delta-g">−0.6 pp (−1.1 a −0.2)</td></tr>
-            <tr class="hi"><td>Central</td><td>16.9%</td><td class="delta-g">−0.9 pp (−1.4 a −0.3)</td></tr>
-            <tr><td>Optimista</td><td>14.7%</td><td class="delta-g">−3.1 pp (−4.9 a −1.0)</td></tr>
-            <tr><td>Robustez nula</td><td>17.8%</td><td class="delta-r">≈ 0</td></tr>
+            <tr><td>Conservador</td><td>17.2%</td><td class="delta-g">−0.6 pp (−1.2 a +0.1)</td></tr>
+            <tr class="hi"><td>Central</td><td>17.0%</td><td class="delta-g">−0.7 pp (−1.5 a +0.1)</td></tr>
+            <tr><td>Optimista</td><td>15.1%</td><td class="delta-g">−2.7 pp (−5.3 a +0.3)</td></tr>
+            <tr><td>Efecto nulo</td><td>17.9%</td><td class="delta-r">≈ 0</td></tr>
           </tbody>
         </table>
-        <p style="margin-top:18px;font-size:.92rem;color:var(--muted)">Línea base: 17.2% de obesidad en adolescentes (ENSANUT 2020–2022). El resultado depende sobre todo de si el efecto se mantiene después del programa.</p>
+        <p style="margin-top:18px;font-size:.92rem;color:var(--muted)">Línea base: 17.2% de obesidad en adolescentes (ENSANUT 2020–2022). Efectos tomados de la revisión Cochrane en adolescentes (Spiga et al. 2024); todos los intervalos incluyen el cero.</p>
       </div>
     </div>
   </div>
@@ -247,7 +247,7 @@ new Chart(c3,{type:'bar',data:{labels:['Acceso a sanos\ny económicos','Menos ho
 
 // Acto 4 — obesidad
 new Chart(c4,{type:'bar',data:{labels:['Sin interv.','Conservador','Central','Optimista','Nulo'],
-  datasets:[{data:[17.8,17.1,16.9,14.7,17.8],
+  datasets:[{data:[17.8,17.2,17.0,15.1,17.9],
     backgroundColor:[C.muted,'#7a9a6a',C.success,'#1e7a4a',C.alarm],borderColor:C.ink,borderWidth:1}]},
   options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+'% obesidad'}}},
     scales:{y:{suggestedMin:12,suggestedMax:20,grid:{color:C.line},title:{display:true,text:'% obesidad año 3'}},x:{grid:{display:false}}}}});

@@ -46,7 +46,7 @@ The MIT LiftLab data are used under the competition's terms. All datasets are an
 - Among shoppers, 85.3% agree that unhealthy food affects their health and 62.8% say they would choose healthier options, but 23.7% bought a healthy product (fruit/vegetables or bottled water) on the surveyed visit.
 - 65.8% of shoppers perceive healthy products as more expensive; 66.0% of recorded last-mile deliveries did not offer healthy products to the store.
 - Neither demographics (linear regression, CV R² = 0.03) nor a random forest (ROC-AUC = 0.54) predict healthy purchasing well.
-- In the simulation, the program reduces adolescent obesity by a median 0.85 pp (95% UI 0.28–1.42) by the end of a three-year program in the central scenario; about 3 pp only under optimistic assumptions (effects accumulate and are fully sustained).
+- In the simulation, using effects from the Cochrane review of adolescent obesity prevention, the program reduces adolescent obesity by a median 0.74 pp (95% UI −1.54 to +0.07) by the end of a three-year program in the central scenario; close to 3 pp only under optimistic assumptions (effects accumulate and are fully sustained).
 
 See `docs/findings.md` for details and limitations.
 

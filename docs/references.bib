@@ -1,50 +1,68 @@
 % ============================================================
-% Referencias — MIT LiftLab 2026
-% De las tienditas a las aulas
+% References — MIT LiftLab 2026
+% From Nanostores to Classrooms
 % ============================================================
 
-% ---------- Tamaños de efecto (Monte Carlo, Acto 4) ----------
+% ---------- Effect sizes (Monte Carlo) ----------
+% Verified against the Cochrane abstracts on 2026-11-26.
+% Previous entries `cochrane_school_bmi`, `brown2020adolescent` and
+% `long_term_school_2021` were removed: the -0.17 kg/m2 effect could not be found
+% in Brown et al. (2019), no matching BMC Public Health 2020 paper was found, and
+% PMC8066711 is Cerrato-Carretero et al. (2021) in Healthcare, not Hodder et al.
+% in Nutrients.
+
+@article{spiga2024adolescents,
+  title   = {Interventions to prevent obesity in children aged 12 to 18 years old},
+  author  = {Spiga, Francesca and Tomlinson, Eve and Davies, Annabel L. and
+             Moore, Theresa H. M. and Dawson, Sarah and Breheny, Katie and
+             Savovi{'c}, Jelena and Hodder, Rebecca K. and Wolfenden, Luke and
+             Higgins, Julian P. T. and Summerbell, Carolyn D.},
+  journal = {Cochrane Database of Systematic Reviews},
+  year    = {2024},
+  number  = {5},
+  pages   = {CD015330},
+  doi     = {10.1002/14651858.CD015330.pub2}
+}
+
+@article{brown2019cochrane,
+  title   = {Interventions for preventing obesity in children},
+  author  = {Brown, Tamara and Moore, Theresa H. M. and Hooper, Lee and Gao, Yang and
+             Zayegh, Amir and Ijaz, Sharea and Elwenspoek, Martha and Foxen, Sophie C.
+             and Magee, Lucia and O'Malley, Claire and Waters, Elizabeth and
+             Summerbell, Carolyn D.},
+  journal = {Cochrane Database of Systematic Reviews},
+  year    = {2019},
+  number  = {7},
+  pages   = {CD001871},
+  doi     = {10.1002/14651858.CD001871.pub4}
+}
+
+@article{cerrato2021longterm,
+  title   = {Long-Term Dietary and Physical Activity Interventions in the School
+             Setting and Their Effects on BMI in Children Aged 6--12 Years:
+             Meta-Analysis of Randomized Controlled Clinical Trials},
+  author  = {Cerrato-Carretero, Purificaci{'o}n and Roncero-Mart{'i}n, Ra{'u}l and
+             Pedrera-Zamorano, Juan D. and others},
+  journal = {Healthcare},
+  volume  = {9},
+  number  = {4},
+  pages   = {396},
+  year    = {2021},
+  doi     = {10.3390/healthcare9040396}
+}
 
 @article{silveira2013school,
-  title   = {Effectiveness of school-based nutrition education interventions
-             to prevent and reduce excessive weight gain in children and
-             adolescents: a systematic review},
-  author  = {Silveira, Jonas A. C. and Taddei, Jos{\'e} A. A. C. and
+  title   = {The effect of participation in school-based nutrition education
+             interventions on body mass index: a meta-analysis of randomized
+             controlled community trials},
+  author  = {Silveira, Jonas A. C. and Taddei, Jos{'e} A. A. C. and
              Guerra, Paulo H. and Nobre, Moacyr R. C.},
-  journal = {Jornal de Pediatria},
-  volume  = {89},
-  number  = {1},
-  pages   = {62--69},
+  journal = {Preventive Medicine},
+  volume  = {56},
+  number  = {3--4},
+  pages   = {237--243},
   year    = {2013},
-  doi     = {10.1016/j.jped.2013.02.003},
-  note    = {PMID: 23370048}
-}
-
-@misc{cochrane_school_bmi,
-  title        = {Interventions for preventing obesity in children
-                  (Cochrane Systematic Review)},
-  author       = {{Cochrane Collaboration}},
-  year         = {2019},
-  howpublished = {Cochrane Database of Systematic Reviews},
-  note         = {NCBI Bookshelf NBK114253}
-}
-
-@article{brown2020adolescent,
-  title   = {Interventions for preventing obesity in children and adolescents:
-             evidence on adolescent populations},
-  author  = {Brown, Tamara and Moore, Theresa H. M. and Hooper, Lee and others},
-  journal = {BMC Public Health},
-  year    = {2020},
-  note    = {PMC7784329}
-}
-
-@article{long_term_school_2021,
-  title   = {Long-term effectiveness of school-based interventions targeting
-             obesity prevention: null and attenuated effects},
-  author  = {Hodder, Rebecca K. and others},
-  journal = {Nutrients},
-  year    = {2021},
-  note    = {PMC8066711; included as null-robustness scenario}
+  note    = {PMID: 23370048. Used only by the v1 simulation.}
 }
 
 @article{singh2008tracking,
@@ -60,7 +78,7 @@
   doi     = {10.1111/j.1467-789X.2008.00475.x}
 }
 
-% ---------- Contexto epidemiológico y de política (México) ----------
+% ---------- Epidemiological and policy context (Mexico) ----------
 
 @techreport{ensanut2024,
   title       = {Encuesta Nacional de Salud y Nutrici{\'o}n Continua
@@ -79,7 +97,7 @@
   note        = {Eje articulador ``Vida Saludable''}
 }
 
-% ---------- Marco conductual (brecha intención-acción) ----------
+% ---------- Behavioural framework (intention-action gap) ----------
 
 @article{rosenstock1988social,
   title   = {Social learning theory and the Health Belief Model},
@@ -110,7 +128,7 @@
   year    = {2000}
 }
 
-% ---------- Fuente de datos ----------
+% ---------- Data source ----------
 
 @misc{mit_liftlab_2026,
   title        = {MIT LiftLab: National Nanostore Ecosystem Study (Mexico)},

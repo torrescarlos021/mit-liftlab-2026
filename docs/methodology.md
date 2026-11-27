@@ -61,33 +61,36 @@ forecast.
   Prevalence is computed analytically, so there is no finite-cohort noise.
 - **Secular trend.** τ ~ N(0.01, 0.005) z units per year (assumption), applied to all
   scenarios.
-- **Effect.** School-based physical activity + nutrition, E ~ N(−0.17, 0.059) kg/m²
-  (SD = (UB − LB)/3.92 from the published 95% CI), converted to z units by dividing by
-  2.96 kg/m² (population BMI SD 4.1 / σ). Meta-analytic estimates are treated as total
-  effects, not annual increments.
-- **Scenarios** (all share the same effect distribution):
+- **Effect.** Diet + activity interventions in adolescents aged 12–18, medium-term zBMI
+  mean difference −0.05 (95% CI −0.10 to 0.01; Spiga et al. 2024, Cochrane CD015330),
+  modelled as E ~ N(−0.05, 0.028) with SD = (UB − LB)/3.92. zBMI is the model's own scale,
+  so no conversion is needed. Meta-analytic estimates are treated as total effects, not
+  annual increments. Post-program retention of 0.4 is the ratio of the long-term (−0.02) to
+  the medium-term estimate in the same review.
+- **Scenarios** (all active scenarios except the null share the same effect distribution):
 
   | Scenario | Adherence | Accrual during program | Retention per year after program |
   |---|---|---|---|
   | No intervention | — | — | — |
-  | Long-term null (effect N(0, 0.023)) | 0.8 | once | 1.0 |
+  | Null (Brown et al. 2019, ages 13–18: N(0.01, 0.031)) | 1.0 | once | 1.0 |
   | Conservative | 0.6 | once | 0 |
-  | Central | 0.8 | once | 0.5 |
+  | Central | 0.8 | once | 0.4 |
   | Optimistic | 1.0 | every program year | 1.0 |
 
 - **Uncertainty.** 5,000 runs per scenario with common random numbers (one effect quantile
   and one trend path per run, shared across scenarios). Reported: mean prevalence, median
   difference from no intervention, and 2.5th–97.5th percentiles (95% UI).
 - **Sensitivity.** One-way analysis of adherence, post-program retention, program
-  duration, effect quantile, accrual rule and BMI SD.
+  duration, effect quantile and accrual rule.
 - **Cost.** MXN 47 per student per year over three years, divided by the median reduction.
 
 ### Changes from v1 (`act4_montecarlo_intervention.py`)
 
 v1 added the effect every simulated year, counting a roughly one-year total effect five
 times, and used fixed age-12 BMI cut-offs while BMI grew with age, which raised
-no-intervention obesity from about 15% to 31.9% by year 5. v2 corrects both and adds
-uncertainty intervals. See `montecarlo_v2_paper_text.md` for a full comparison.
+no-intervention obesity from about 15% to 31.9% by year 5. Its main effect input
+(−0.17 kg/m²) could not be found in the cited Cochrane review. v2 corrects these points,
+takes its inputs from the adolescent Cochrane review and adds uncertainty intervals. See `montecarlo_v2_paper_text.md` for a full comparison.
 
 ## Reproducibility
 

@@ -6,6 +6,7 @@ Revision of act4_montecarlo_intervention.py. Three problems in v1 are fixed:
 1. v1 added the meta-analytic effect EVERY year (cur = cur + g + eff), so a
    ~1-year total effect was counted five times. v2 applies it once per
    scenario rules (see `effect_path`), with explicit post-program retention.
+   Effects are zBMI mean differences for adolescents (Spiga et al. 2024).
 2. v1 used fixed age-12 cut-offs while BMI grew 0.45 kg/m2/yr, so obesity in
    the no-intervention cohort rose artificially from ~15% to 31.9%. v2 works
    on the age-standardised BMI z-score, where WHO cut-offs (z > +1, z > +2)
@@ -41,7 +42,7 @@ PARAMS = ROOT / "data" / "montecarlo_v2_parameters.json"
 OUT = ROOT / "results"
 OUT.mkdir(exist_ok=True, parents=True)
 
-PAL = {"no_intervention": "#8a7d6e", "null_long_term": "#b8332a", "conservative": "#b8862a",
+PAL = {"no_intervention": "#8a7d6e", "null": "#b8332a", "conservative": "#b8862a",
        "central": "#1d4e89", "optimistic": "#2d5e3e"}
 
 
@@ -55,7 +56,7 @@ def calibrate(base):
 
 
 def effect_path(E, sc, duration, horizon):
-    """Effect level (kg/m2) in each year 1..horizon for one scenario; E is the meta-analytic total effect."""
+    """Effect level (zBMI) in each year 1..horizon for one scenario; E is the meta-analytic total effect."""
     level = np.zeros(horizon)
     for t in range(1, horizon + 1):
         if t <= duration:
@@ -69,8 +70,6 @@ def simulate(params, n_runs, rng, overrides=None, effect_quantile=None):
     """Return prevalence arrays [scenario][run, year] for overweight+ and obesity."""
     base, prog = params["baseline_population"], params["program"]
     mu0, sigma = calibrate(base)
-    sd_bmi = (overrides or {}).get("sd_bmi_kg_m2", base["sd_bmi_kg_m2"])
-    kg_per_z = sd_bmi / sigma
     H = prog["horizon_years"]
     duration = (overrides or {}).get("duration_years", prog["duration_years"])
 
@@ -85,13 +84,13 @@ def simulate(params, n_runs, rng, overrides=None, effect_quantile=None):
             sc = {**sc, **{k: v for k, v in overrides.items() if k in sc}}
         dz = np.zeros((n_runs, H))
         if sc["effect"] is not None:
-            e = params["effects_kg_m2"][sc["effect"]]
+            e = params["effects_zbmi"][sc["effect"]]
             E = e["mean"] + u * (e["ci_upper"] - e["ci_lower"]) / 3.92
-            dz = np.array([effect_path(Ei, sc, duration, H) for Ei in E]) / kg_per_z
+            dz = np.array([effect_path(Ei, sc, duration, H) for Ei in E])
         m = mu_t + dz
         out[name] = {"overweight": 100 * norm.sf((1 - m) / sigma),
                      "obesity": 100 * norm.sf((2 - m) / sigma)}
-    return out, (mu0, sigma, kg_per_z)
+    return out, (mu0, sigma)
 
 
 def summarize(sim, years, cost_per_student):
@@ -110,7 +109,7 @@ def summarize(sim, years, cost_per_student):
                    "diff_pp_mcse": d.std(ddof=1) / np.sqrt(len(d)),
                    "cases_averted_per_100k_median": -np.median(d) * 1000}
             row["cost_per_case_averted_mxn_median"] = (
-                cost_per_student / (-np.median(d) / 100) if name not in ("no_intervention", "null_long_term")
+                cost_per_student / (-np.median(d) / 100) if name not in ("no_intervention", "null")
                 and np.median(d) < 0 else np.nan)
             rows.append(row)
     return pd.DataFrame(rows)
@@ -181,7 +180,7 @@ def main():
     n_runs = args.runs if args.runs is not None else cfg["n_runs_per_scenario"]
     seed = args.seed if args.seed is not None else cfg["random_seed"]
 
-    sim, (mu0, sigma, kg_per_z) = simulate(params, n_runs, np.random.default_rng(seed))
+    sim, (mu0, sigma) = simulate(params, n_runs, np.random.default_rng(seed))
     cost = prog["cost_mxn_per_student_per_year"] * prog["duration_years"]
     summary = summarize(sim, cfg["report_years"], cost)
     tornado, center = one_way(params, n_runs, seed)
@@ -196,7 +195,7 @@ def main():
     yr0_ob = 100 * norm.sf((2 - mu0) / sigma)
     md = [f"# Act 4 v2 — Monte-Carlo scenario analysis\n\n",
           f"{n_runs} runs per scenario, seed {seed}. Calibration: BMI z ~ N({mu0:.3f}, {sigma:.3f}); "
-          f"year-0 obesity {yr0_ob:.1f}%; 1 z unit = {kg_per_z:.2f} kg/m2.\n\n",
+          f"year-0 obesity {yr0_ob:.1f}%.\n\n",
           ]
     for y in (prog["duration_years"], H):
         md.append(f"## Year {y}\n\n| Scenario | Obesity % (95% UI) | Diff. vs none, pp: median (95% UI) | MXN per case averted |\n|---|---|---|---|\n")
